@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper: #FBF6EC;
+    --paper-warm: #F4EBDA;
+    --ink: #1E1814;
+    --kopi-green: #15614B;
+    --cili-red: #D93829;
+    --kaya-gold: #F2B705;
+    --nyonya-teal: #2A7B88;
+    --pandan: #74B878;
+    --sirap: #E8748D;
+  }
+
+  body {
+    font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    background-image:
+      radial-gradient(rgba(30, 24, 20, 0.055) 1px, transparent 1px),
+      radial-gradient(rgba(21, 97, 75, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px, 40px 40px;
+    background-position: 0 0, 10px 10px;
+  }
+}
+
+.font-display {
+  font-family: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+}
+
+.font-serif-zh {
+  font-family: 'Noto Serif SC', 'Fraunces', serif;
+}
+
+.font-mono-price {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Signature Retro Die-Cut Sticker Card */
+.sticker-card {
+  background: #FFFDF8;
+  border: 2.5px solid #1E1814;
+  box-shadow: 5px 5px 0px #1E1814;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sticker-card:hover {
+  transform: translate(-2px, -4px) rotate(-0.6deg);
+  box-shadow: 8px 9px 0px #1E1814;
+}
+
+.sticker-panel {
+  background: #FFFDF8;
+  border: 2.5px solid #1E1814;
+  box-shadow: 6px 6px 0px #1E1814;
+}
+
+.sticker-btn {
+  border: 2px solid #1E1814;
+  box-shadow: 3px 3px 0px #1E1814;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 150ms ease;
+}
+
+.sticker-btn:hover:not(:disabled) {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0px #1E1814;
+}
+
+.sticker-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1E1814;
+}
+
+.sticker-pill {
+  border: 2px solid #1E1814;
+  box-shadow: 2.5px 2.5px 0px #1E1814;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
+}
+
+.sticker-pill:hover {
+  transform: translate(-1px, -2px) rotate(-1deg);
+  box-shadow: 4px 4px 0px #1E1814;
+}
+
+/* Floating Peelable Sticker */
+.peel-sticker {
+  border: 2.5px solid #1E1814;
+  outline: 3.5px solid #FFFDF8;
+  box-shadow: 0 6px 0 rgba(30, 24, 20, 0.22), 4px 4px 0 #1E1814;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 220ms ease;
+  cursor: pointer;
+}
+
+.peel-sticker:hover {
+  transform: scale(1.08) rotate(0deg) translateY(-4px) !important;
+  box-shadow: 0 12px 16px rgba(30, 24, 20, 0.18), 6px 6px 0 #1E1814;
+}
+
+.peel-sticker:active {
+  transform: scale(0.96) !important;
+}
+
+/* Kopitiam Mosaic Checkerboard Strip */
+.kopitiam-tiles {
+  background-image:
+    linear-gradient(45deg, #15614B 25%, transparent 25%),
+    linear-gradient(-45deg, #15614B 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #15614B 75%),
+    linear-gradient(-45deg, transparent 75%, #15614B 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+  background-color: #FBF6EC;
+}
+
+/* Iconic Malaysian Red-White Plastic Bag Stripe Accent */
+.plastic-bag-stripes {
+  background: repeating-linear-gradient(
+    90deg,
+    #D93829 0px,
+    #D93829 14px,
+    #FFFDF8 14px,
+    #FFFDF8 28px
+  );
+}
+
+/* Thermal Receipt Jagged Edge */
+.receipt-zig {
+  background-image: radial-gradient(circle at 8px 0, transparent 6px, #FFFDF8 6.5px);
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop {
+  animation: popIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.8) rotate(-18deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-10deg);
+  }
+}
+
+.animate-stamp {
+  animation: stampSlam 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4EBDA;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E1814;
+  border-radius: 999px;
+}
